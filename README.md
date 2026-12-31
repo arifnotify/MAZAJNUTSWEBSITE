@@ -1,48 +1,48 @@
-# MAZAJNUTS — Independent Qatar e-commerce website
+# MAZAJNUTS Qatar — Responsive Next.js Storefront
 
-A fresh Next.js App Router project for a bilingual (English / Arabic) nuts, dates and snacks store in Qatar. It is independent from MATIGR and does not call the MATIGR API. Currency is QAR.
-
-## Included
-- Responsive storefront with English/Arabic language toggle and RTL layout
-- Product categories, search, product cards, add-to-basket and quantity controls
-- Single-item and weight-based product data model (`piece`, `100g`, `250g`, `500g`, `1kg`, `pack`)
-- Checkout form for Qatar delivery address and optional browser GPS latitude/longitude
-- MongoDB models and REST endpoints for products and order creation
-- Admin sign-in and protected product/order management endpoints using an HTTP-only signed cookie
-- Optional Cloudinary environment settings for future image upload integration
+A standalone, responsive English/Arabic storefront UI for Qatar. It includes desktop and mobile layouts, RTL support, QAR pricing, product categories, search, product filtering, quantity controls, and a cart drawer.
 
 ## Requirements
 - Node.js 20.9+ (Node 22 LTS recommended)
-- MongoDB Atlas database
+- npm
 
 ## Run locally
-1. Extract the ZIP and open the `MAZAJNUTS` folder in VS Code.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env.local`.
-4. Set `MONGODB_URI`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and a long random `AUTH_SECRET`.
-5. Run `npm run dev` and open http://localhost:3000.
+```bash
+npm install
+npm run dev
+```
+Open http://localhost:3000
 
-## Deploy (Vercel)
-1. Push this folder to a new GitHub repository.
-2. Import that repository into Vercel as a new project (do not reuse the MATIGR project unless you intentionally want to).
-3. Add the same environment variables from `.env.local` in Vercel Project Settings → Environment Variables.
-4. Deploy. Add your MAZAJNUTS domain in Vercel → Settings → Domains and configure the DNS records Vercel displays.
+## Production build
+```bash
+npm run build
+npm start
+```
 
-## API overview
-- `GET /api/products` — reads active products from MongoDB; returns an empty list if DB is not configured/unavailable (the storefront then displays demo products).
-- `POST /api/orders` — creates an order using product IDs, quantities, customer details, address and optional `latitude`/`longitude`. Delivery fee defaults to QAR 10.
-- `POST /api/admin/login` — checks `ADMIN_EMAIL` and `ADMIN_PASSWORD`, then sets `mz_admin` HTTP-only cookie.
-- `POST /api/admin/logout` — clears the admin cookie.
-- `/api/admin/products` — authenticated GET/POST/PATCH/DELETE product management.
-- `/api/admin/orders` — authenticated GET and PATCH order status management.
+## Deploy to Render
+1. Extract this ZIP and push the project to a GitHub repository.
+2. Create a Render **Web Service** connected to that repository.
+3. Build Command: `npm install && npm run build`
+4. Start Command: `npm start`
+5. Runtime: Node 20 or 22.
 
-## Important production notes
-This ZIP is a runnable starter storefront and API foundation, not a fully finished production marketplace. The admin page includes sign-in, product create/edit/delete, and order listing/status updates. CSV bulk import and direct Cloudinary upload UI are not included in this version; product image URLs can be entered in the admin form. Seed initial products through the admin page after connecting MongoDB. The current storefront has demo products until records are inserted in MongoDB. Configure delivery fees, phone/contact details, policies, Qatar delivery coverage and tax/accounting requirements before launch.
+## Included in this package
+- Responsive desktop and mobile storefront
+- English / Arabic language toggle with RTL layout
+- Qatar / QAR presentation
+- Category navigation and product filters
+- Product search
+- Add-to-cart and quantity increase/decrease
+- Cart drawer with subtotal
+- Responsive mobile bottom navigation
 
-GPS is requested only after a customer taps “Use my current location”; the browser must grant permission. Customers can still enter their address manually. Do not treat GPS coordinates as a replacement for a written address.
+## Important integration notes
+This is a frontend storefront starter/demo. Product data is currently stored in `app/page.tsx` for demonstration. The checkout button intentionally prompts for backend/payment integration. Before accepting real orders, connect:
+- A secure backend API and database
+- Admin authentication and product management
+- Order creation and order status APIs
+- Qatar delivery address and GPS capture (with customer permission)
+- A payment provider licensed for your business
+- Email/SMS/WhatsApp order notifications
 
-## Product document fields
-`nameEn`, `nameAr`, `descriptionEn`, `descriptionAr`, `category`, `image`, `price` (QAR), `compareAtPrice`, `unit`, `saleType` (`single` or `weight`), `stock`, `featured`, `active`.
-
-## Security
-Use a unique strong admin password and `AUTH_SECRET`. Restrict MongoDB network access, create a least-privilege database user, and never commit `.env.local`.
+Do not put database credentials, admin secrets, or payment secrets in `NEXT_PUBLIC_*` variables.

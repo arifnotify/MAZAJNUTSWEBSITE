@@ -1,12 +1,14 @@
-# MAZAJNUTS launch checklist (Qatar)
+# MAZAJNUTS Deployment Checklist
 
-- [ ] Create a new MongoDB Atlas database named `mazajnuts`.
-- [ ] Set all required environment variables in Vercel.
-- [ ] Replace demo contact details and add official customer support number.
-- [ ] Add real product names in English and Arabic, QAR prices, weights and stock.
-- [ ] Connect a secure admin product/order management interface before accepting live orders.
-- [ ] Configure delivery zones and delivery fees for Qatar.
-- [ ] Add privacy policy, terms, returns/refunds and delivery policy.
-- [ ] Test Arabic RTL on mobile and desktop.
-- [ ] Test checkout, location permission denied, and manual address entry.
-- [ ] Test order confirmation and admin notifications before public launch.
+- [ ] Install Node.js 20.9+ or Node 22 LTS
+- [ ] Run `npm install`
+- [ ] Run `npm run build` locally
+- [ ] Push the full project to GitHub
+- [ ] Create Render Web Service
+- [ ] Set Build Command to `npm install && npm run build`
+- [ ] Set Start Command to `npm start`
+- [ ] Add a custom domain and configure DNS
+- [ ] Configure backend API and secure server-side secrets before real checkout
+- [ ] Test English and Arabic layouts on phone and desktop
+- [ ] Test cart, product filtering and search
+- [ ] Connect real checkout, orders, delivery and payment before launch

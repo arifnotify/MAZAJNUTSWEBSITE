@@ -1,4 +1,11 @@
-import './globals.css';
-import type { Metadata } from 'next';
-export const metadata:Metadata={title:'MAZAJNUTS | Premium Nuts & Dates in Qatar',description:'Shop premium nuts, dates and snacks online in Qatar.'};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "MazajNuts | Premium Nuts & Grocery in Qatar",
+  description: "Shop premium nuts, dates, spices and everyday grocery essentials across Qatar."
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body>{children}</body></html>;
+}
